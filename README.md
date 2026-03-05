@@ -13,15 +13,15 @@ Projeto backend demonstrando arquitetura de microsserviços com mensageria assí
 ## Arquitetura
 
 ```
-┌─────────────────┐        ┌─────────────────────────────────────────┐
-│  Cliente HTTP   │        │             RabbitMQ Broker              │
-│ (curl/Postman)  │        │                                          │
-└────────┬────────┘        │  ecommerce.exchange (topic)              │
+┌─────────────────┐         ┌──────────────────────────────────────────┐
+│  Cliente HTTP   │         │             RabbitMQ Broker              │
+│ (curl/Postman)  │         │                                          │
+└────────┬────────┘         │  ecommerce.exchange (topic)              │
          │ POST /orders     │                                          │
-         ▼                  │  order.created.queue ──► inventory      │
+         ▼                  │  order.created.queue ──► inventory       │
 ┌─────────────────┐ evento  │  inventory.updated.queue ──► notification│
 │  order-service  │────────►│                                          │
-│    :8080        │        └─────────────────────────────────────────┘
+│    :8080        │         └──────────────────────────────────────────┘
 │  [PostgreSQL]   │                   │                    │
 └─────────────────┘                   ▼                    ▼
                            ┌──────────────────┐  ┌──────────────────┐
@@ -177,17 +177,6 @@ projeto-microservicos/
 - **Conteinerização**: ambiente completo reproduzível com um único `docker-compose up`
 - **API REST**: endpoints HTTP padrão com payload JSON
 - **Validação de Dados**: validação de entrada com Bean Validation (`@Valid`)
-
----
-
-## Possíveis Melhorias
-
-- [ ] Adicionar Spring Cloud Gateway como API Gateway
-- [ ] Adicionar Eureka para service discovery
-- [ ] Adicionar rastreamento distribuído com Zipkin/Micrometer
-- [ ] Implementar Dead Letter Queue (DLQ) para mensagens com falha
-- [ ] Adicionar testes unitários e de integração
-- [ ] Adicionar documentação Swagger/OpenAPI
 
 ---
 
