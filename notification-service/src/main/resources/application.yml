@@ -1,0 +1,25 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: notification-service
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    listener:
+      simple:
+        retry:
+          enabled: true
+          initial-interval: 3s
+          max-attempts: 5
+          multiplier: 2.0
+          max-interval: 30s
+
+rabbitmq:
+  exchange: ecommerce.exchange
+  inventory:
+    routing-key: inventory.updated
+    queue: inventory.updated.queue
